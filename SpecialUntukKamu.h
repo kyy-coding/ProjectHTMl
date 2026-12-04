@@ -522,7 +522,7 @@
   </div>
 </div>
 
-<audio id="bgAudio" src="https://kyy-coding.github.io/ProjectHTMl/Music/Music2.mp3" loop="auto"></audio>
+<audio id="bgAudio" src="https://kyy-coding.github.io/ProjectHTMl/Music/Music6.mp3" loop="auto"></audio>
 
 <script>
   // KONFIGURASI
