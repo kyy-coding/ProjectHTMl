@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Spesial Gift</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Handlee&family=Sriracha&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://kyy-coding.github.io/ProjectHTMl/HTML/css/flower.css">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --dark-color: #5a1a3a;
+      --color-flap: #ff9ecb;
+      --color-env: #fff5fa;
+      --color-env2: #ffd6e8;
+      --color-heart: #ff4f9a;
+      --color-sparkle: #ffb3d1;
+      --pink-soft: #ff7eb6;
+      --pink-deep: #ff4f9a;
+      --pink-text: #b00055;
+      --white: #ffffff;
+    }
+
+    body {
+      color: #5a1a3a;
+      overflow-x: hidden;
+      font-family: 'Montserrat', sans-serif;
+      background: #fff5fa;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .background-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #ffffff 0%, #ffe3f1 45%, #ffb3d1 100%);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.95;
+      z-index: 0;
+      animation: zoomBg 12s infinite alternate;
+    }
+
+    @keyframes zoomBg {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+
+    .circ div {
+      position: fixed;
+      width: 60px; height: 60px;
+      background: transparent;
+      border: 6px solid rgba(255, 126, 182, 0.35);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .circ div:nth-child(1) { top: 12%; left: 42%; animation: animateCircle 10s linear infinite; }
+    .circ div:nth-child(2) { top: 70%; left: 50%; animation: animateCircle 7s linear infinite; }
+    .circ div:nth-child(3) { top: 17%; left: 6%; animation: animateCircle 9s linear infinite; }
+    .circ div:nth-child(4) { top: 20%; left: 60%; animation: animateCircle 10s linear infinite; }
+    .circ div:nth-child(5) { top: 67%; left: 10%; animation: animateCircle 6s linear infinite; }
+    .circ div:nth-child(6) { top: 80%; left: 70%; animation: animateCircle 12s linear infinite; }
+    .circ div:nth-child(7) { top: 60%; left: 80%; animation: animateCircle 15s linear infinite; }
+    .circ div:nth-child(8) { top: 32%; left: 25%; animation: animateCircle 16s linear infinite; }
+    .circ div:nth-child(9) { top: 90%; left: 25%; animation: animateCircle 9s linear infinite; }
+    .circ div:nth-child(10) { top: 20%; left: 80%; animation: animateCircle 5s linear infinite; }
+
+    @keyframes animateCircle {
+      0% { transform: scale(0) translateY(0) rotate(0); opacity: 0.5; }
+      100% { transform: scale(1.3) translateY(-90px) rotate(360deg); opacity: 0; }
+    }
+
+    .inner-corner-triangle {
+      position: absolute; bottom: 0; right: 0;
+      width: 0; height: 0;
+      border-bottom: 60px solid rgba(255, 126, 182, 0.45);
+      border-left: 60px solid transparent;
+      z-index: 5;
+      pointer-events: none;
+      border-bottom-right-radius: 20px;
+    }
+
+    .inner-corner-triangle-left {
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 0;
+      border-bottom: 60px solid rgba(255, 79, 154, 0.35);
+      border-right: 60px solid transparent;
+      z-index: 5;
+      pointer-events: none;
+      border-bottom-left-radius: 20px;
+    }
+
+    .inner-corner-triangle-top {
+      position: absolute; top: 0; right: 0;
+      width: 0; height: 0;
+      border-top: 60px solid rgba(255, 182, 213, 0.45);
+      border-left: 60px solid transparent;
+      z-index: 5;
+      pointer-events: none;
+      border-top-right-radius: 20px;
+    }
+
+    #hal1 {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .envlope-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    #envelope {
+      position: relative;
+      width: 200px; height: 130px;
+      background-color: var(--color-flap);
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      box-shadow: 0 10px 30px rgba(255, 79, 154, 0.35);
+      cursor: pointer;
+      overflow: visible;
+    }
+
+    .front {
+      position: absolute;
+      width: 0; height: 0;
+      z-index: 3;
+    }
+
+    .flap {
+      border-left: 100px solid transparent;
+      border-right: 100px solid transparent;
+      border-bottom: 65px solid transparent;
+      border-top: 65px solid var(--color-flap);
+      transform-origin: top;
+    }
+
+    .pocket {
+      border-left: 100px solid var(--color-env);
+      border-right: 100px solid var(--color-env);
+      border-bottom: 65px solid var(--color-env2);
+      border-top: 65px solid transparent;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+    }
+
+    .letter {
+      position: absolute;
+      background: #ffffff;
+      width: 80%; height: 70%;
+      left: 10%; top: 12%;
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0 4px 16px rgba(255, 79, 154, 0.18);
+      transition: all 0.4s ease;
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .message {
+      font-family: 'Handlee', cursive;
+      color: var(--pink-text);
+      text-align: center;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .close .letter {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 1;
+    }
+
+    .open .letter {
+      opacity: 1;
+      transform: translateY(-58px) rotate(-2deg);
+      transition: opacity 0.4s 0.3s, transform 0.4s 0.3s;
+      z-index: 10;
+    }
+
+    .close .flap {
+      transform: rotateX(0deg);
+      transition: transform 0.4s 0.2s;
+      z-index: 5;
+    }
+
+    .open .flap {
+      transform: rotateX(180deg);
+      transition: transform 0.4s ease;
+      z-index: 2;
+    }
+
+    .hearts, .sparkles {
+      position: absolute;
+      top: 60px; left: 0; right: 0;
+      pointer-events: none;
+    }
+
+    .heart, .sparkle { position: absolute; }
+
+    .heart:before, .heart:after {
+      content: "";
+      position: absolute;
+      left: 12.5px; top: 0;
+      width: 12.5px; height: 25px;
+      background: var(--color-heart);
+      border-radius: 12.5px 12.5px 0 0;
+      transform: rotate(-45deg);
+    }
+
+    .heart:after {
+      left: 0;
+      transform: rotate(45deg);
+    }
+
+    .sparkle {
+      width: 5px; height: 5px;
+      background: #fff;
+      border-radius: 50%;
+      animation: sparkleTwinkle 1s infinite;
+      box-shadow: 0 0 8px #ff7eb6;
+    }
+
+    .a1 { left: 20%; animation: slideUp 4s infinite, sideSway 2s infinite alternate; }
+    .a2 { left: 55%; animation: slideUp 5s infinite, sideSway 4s infinite alternate; }
+    .a3 { left: 10%; animation: slideUp 7s infinite, sideSway 2s infinite alternate; }
+    .s1 { left: 30%; animation: sparkleUp 3s infinite; }
+    .s2 { left: 60%; animation: sparkleUp 4s infinite; }
+    .s3 { left: 45%; animation: sparkleUp 5s infinite; }
+
+    @keyframes slideUp { 0% { top: 0; } 100% { top: -600px; } }
+    @keyframes sideSway { 0% { margin-left: 0; } 100% { margin-left: 50px; } }
+    @keyframes sparkleUp { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-500px) rotate(360deg); opacity: 0; } }
+    @keyframes sparkleTwinkle { 0%,100% { transform: scale(1); } 50% { transform: scale(1.6); } }
+
+    .reset button {
+      font-family: 'Sriracha', serif;
+      background-color: var(--pink-deep);
+      border: 3px solid white;
+      border-radius: 60px;
+      color: white;
+      padding: 10px 28px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 6px 22px rgba(255, 79, 154, 0.45);
+    }
+
+    .reset button:hover {
+      background: #e6006e;
+      transform: scale(1.06);
+    }
+
+    .page-transition {
+      animation: fadeSlide 0.5s ease forwards;
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .sembunyi { display: none !important; }
+
+    #story-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 550px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+
+    #message-box {
+      position: relative;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 36px;
+      padding: 25px 22px;
+      text-align: center;
+      box-shadow: 0 14px 40px rgba(255, 79, 154, 0.28);
+      border: 2px solid rgba(255, 126, 182, 0.55);
+      overflow: hidden;
+    }
+
+    #sticker {
+      display: block;
+      margin: 0 auto 15px;
+      max-width: 120px;
+      border-radius: 20px;
+      background: rgba(255, 182, 213, 0.25);
+      padding: 5px;
+    }
+
+    #title {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 6px rgba(255, 79, 154, 0.25);
+      text-align: center;
+      color: var(--pink-text);
+      font-weight: 700;
+    }
+
+    #containerPesan {
+      max-height: 380px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    #text {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      white-space: pre-line;
+      text-align: left;
+      width: 100%;
+      color: #5a1a3a;
+    }
+
+    #nextBtn {
+      background: var(--pink-deep);
+      border: 2px solid white;
+      border-radius: 60px;
+      padding: 10px 26px;
+      font-weight: bold;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      margin: 15px auto 0;
+      display: inline-block;
+      width: auto;
+      text-align: center;
+      transition: 0.2s;
+      box-shadow: 0 6px 18px rgba(255, 79, 154, 0.4);
+    }
+
+    #nextBtn:hover {
+      background: #d6006a;
+      transform: scale(1.04);
+    }
+
+    .papanGame {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(65px, 75px));
+      gap: 10px;
+      justify-content: center;
+      margin: 25px 0;
+      width: 100%;
+    }
+
+    .kartu {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      perspective: 500px;
+      cursor: pointer;
+    }
+
+    .dalemKartu {
+      position: relative;
+      width: 100%; height: 100%;
+      transition: transform 0.5s;
+      transform-style: preserve-3d;
+    }
+
+    .kartu.balik .dalemKartu {
+      transform: rotateY(180deg);
+    }
+
+    .depanKartu, .belakangKartu {
+      position: absolute;
+      width: 100%; height: 100%;
+      border-radius: 18px;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.95);
+      border: 3px solid #ff7eb6 !important;
+      font-size: 1.8rem;
+      box-sizing: border-box;
+      box-shadow: 0 4px 12px rgba(255, 79, 154, 0.2);
+    }
+
+    .depanKartu {
+      background: linear-gradient(135deg, #ffd6e8, #ffb3d1);
+    }
+
+    .belakangKartu {
+      background: rgba(255, 255, 255, 0.98);
+      transform: rotateY(180deg);
+    }
+
+    #particleCanvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    /* =========================
+       FLOWER SCENE PINK & WHITE
+    ========================= */
+    #flower-scene {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 100%, #ffd6e8 0%, #fff5fa 55%, #ffffff 100%);
+      overflow: hidden;
+      perspective: 1000px;
+    }
+
+    #flower-scene .greeting {
+      color: #b00055;
+      text-shadow: 0 0 10px #fff, 0 0 20px #ff7eb6, 0 0 40px #ffb3d1;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+    }
+
+    #flower-scene .sub-greeting {
+      color: #7a2a52;
+      text-shadow: 0 0 10px #ffd6e8;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    #flower-scene .flower__leaf {
+      background-color: #ffb3d1;
+      background-image: linear-gradient(to top, #ff4f9a, #fff0f7);
+      box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.8);
+    }
+
+    #flower-scene .flower__leaf--4 {
+      background-image: linear-gradient(to top, #ff7eb6, #ffffff);
+    }
+
+    #flower-scene .flower__white-circle { background-color: #fff; }
+
+    #flower-scene .flower__white-circle::after {
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255, 105, 180, 0.15) 0 1px, transparent 1px 12px),
+        linear-gradient(90deg, #ffd6e8, #fff);
+    }
+
+    #flower-scene .flower__line {
+      background-image:
+        linear-gradient(to left, rgba(0, 0, 0, 0.08), transparent, rgba(255, 255, 255, 0.5)),
+        linear-gradient(to top, transparent 10%, #ff7eb6, #fff0f7);
+      box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.18);
+    }
+
+    #flower-scene .flower__line__leaf {
+      background-image: linear-gradient(to top, rgba(255, 79, 154, 0.4), #ffe3f1);
+    }
+
+    #flower-scene .flower__light {
+      background-color: #fff;
+      box-shadow: 0 0 10px #fff, 0 0 20px #ffb3d1;
+    }
+
+    #flower-scene .flower__light:nth-child(odd) {
+      background-color: #ff9ecb;
+      box-shadow: 0 0 10px #ff9ecb;
+    }
+
+    #flower-scene .flower__grass { --c: #ff7eb6; }
+
+    #flower-scene .flower__grass__overlay {
+      background-color: rgba(255, 245, 250, 0.55);
+    }
+
+    #flower-scene .flower__g-long { --c: #ff7eb6; }
+
+    #flower-scene .flower__g-right .leaf {
+      border-left-color: #ff7eb6;
+      background-image: linear-gradient(to bottom, transparent, #fff5fa 60%);
+      mask-image: linear-gradient(to top, transparent 30%, #ff7eb6 60%);
+    }
+
+    #flower-scene .flower__g-front__line {
+      background-image: linear-gradient(to top, transparent, #ff7eb6, transparent 100%);
+    }
+
+    #flower-scene .flower__g-front__leaf {
+      background-image:
+        linear-gradient(to bottom left, transparent, #fff5fa),
+        linear-gradient(to bottom right, #ff7eb6 50%, transparent 50%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom right, #ff7eb6 50%, transparent 50%, transparent);
+      mask-image: linear-gradient(to bottom right, #ff7eb6 50%, transparent 50%, transparent);
+    }
+
+    #flower-scene .flower__g-fr .leaf {
+      border-left-color: #ff7eb6;
+      mask-image: linear-gradient(to top, transparent 25%, #ff7eb6 50%);
+    }
+
+    #flower-scene .flower__g-fr__leaf {
+      background-image:
+        linear-gradient(to bottom left, transparent, #fff5fa 98%),
+        linear-gradient(to bottom right, #ff9ecb 45%, transparent 50%, transparent);
+      mask-image: linear-gradient(135deg, #ff7eb6 40%, transparent 50%, transparent);
+    }
+
+    #flower-scene .long-g .leaf {
+      --c: #ff7eb6;
+      mask-image: linear-gradient(to top, transparent 20%, #fff5fa);
+    }
+
+    #flower-scene .long-g--1 .leaf,
+    #flower-scene .long-g--2 .leaf,
+    #flower-scene .long-g--3 .leaf,
+    #flower-scene .long-g--4 .leaf {
+      mask-image: linear-gradient(to top, transparent 40%, #ff7eb6 80%) !important;
+    }
+
+    @media (max-width: 550px) {
+      .papanGame { grid-template-columns: repeat(4, minmax(60px, 65px)); gap: 8px; }
+      .depanKartu, .belakangKartu { font-size: 1.5rem; }
+      #title { font-size: 1.5rem; }
+      #envelope { width: 170px; height: 110px; }
+      .flap {
+        border-left: 85px solid transparent;
+        border-right: 85px solid transparent;
+        border-bottom: 55px solid transparent;
+        border-top: 55px solid var(--color-flap);
+      }
+      .pocket {
+        border-left: 85px solid var(--color-env);
+        border-right: 85px solid var(--color-env);
+        border-bottom: 55px solid var(--color-env2);
+        border-top: 55px solid transparent;
+      }
+      .open .letter { transform: translateY(-50px) rotate(-2deg); }
+      .inner-corner-triangle,
+      .inner-corner-triangle-left,
+      .inner-corner-triangle-top {
+        border-bottom-width: 40px;
+        border-left-width: 40px;
+        border-right-width: 40px;
+        border-top-width: 40px;
+      }
+      #sticker { max-width: 90px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="background-overlay" id="bgOverlay"></div>
+<div class="circ">
+  <div></div><div></div><div></div><div></div><div></div>
+  <div></div><div></div><div></div><div></div><div></div>
+</div>
+
+<canvas id="particleCanvas"></canvas>
+
+<div id="hal1">
+  <div class="envlope-wrapper">
+    <div id="envelope" class="close">
+      <div class="front flap"></div>
+      <div class="front pocket"></div>
+      <div class="letter">
+        <div class="message"><p>Ada Surat nih</p></div>
+      </div>
+      <div class="hearts">
+        <div class="heart a1"></div>
+        <div class="heart a2"></div>
+        <div class="heart a3"></div>
+      </div>
+      <div class="sparkles">
+        <div class="sparkle s1"></div>
+        <div class="sparkle s2"></div>
+        <div class="sparkle s3"></div>
+      </div>
+    </div>
+  </div>
+  <div class="reset"><button id="btnBuka">Buka Amplop</button></div>
+</div>
+
+<div id="story-container" class="sembunyi">
+  <div id="message-box">
+    <div class="inner-corner-triangle"></div>
+    <div class="inner-corner-triangle-left"></div>
+    <div class="inner-corner-triangle-top"></div>
+
+    <img id="sticker" src="" alt="Stiker" style="display: none;">
+    <h2 id="title"></h2>
+
+    <div id="containerPesan">
+      <p id="text"></p>
+      <button id="nextBtn" style="display: none;">Lanjut →</button>
+
+      <div id="memory-container" class="sembunyi">
+        <div id="papanGame" class="papanGame"></div>
+        <p id="statusGame" style="font-size: 0.9rem; text-align: center; margin-top: 8px; color: #b00055;"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================
+     FLOWER SCENE
+========================= -->
+<div id="flower-scene" class="sembunyi">
+  <div class="greeting">
+    Happy Birthday Raisha Qaireena Aminandayu
+  </div>
+  <div class="sub-greeting">
+    Semoga sehat selalu, panjang umur, menjadi teladan bagi orang lain, berbakti kepada kedua orang tua, dan keterima di sekolah impian.
+  </div>
+
+  <div class="flowers">
+    <div class="flower flower--1">
+      <div class="flower__leafs flower__leafs--1">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+        <div class="flower__line__leaf flower__line__leaf--5"></div>
+        <div class="flower__line__leaf flower__line__leaf--6"></div>
+      </div>
+    </div>
+
+    <div class="flower flower--2">
+      <div class="flower__leafs flower__leafs--2">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+      </div>
+    </div>
+
+    <div class="flower flower--3">
+      <div class="flower__leafs flower__leafs--3">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:1.2s">
+      <div class="flower__g-long">
+        <div class="flower__g-long__top"></div>
+        <div class="flower__g-long__bottom"></div>
+      </div>
+    </div>
+
+    <div class="growing-grass">
+      <div class="flower__grass flower__grass--1">
+        <div class="flower__grass--top"></div>
+        <div class="flower__grass--bottom"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+        <div class="flower__grass__overlay"></div>
+      </div>
+    </div>
+
+    <div class="growing-grass">
+      <div class="flower__grass flower__grass--2">
+        <div class="flower__grass--top"></div>
+        <div class="flower__grass--bottom"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+        <div class="flower__grass__overlay"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:2.4s">
+      <div class="flower__g-right flower__g-right--1"><div class="leaf"></div></div>
+    </div>
+
+    <div class="grow-ans" style="--d:2.8s">
+      <div class="flower__g-right flower__g-right--2"><div class="leaf"></div></div>
+    </div>
+
+    <div class="grow-ans" style="--d:2.8s">
+      <div class="flower__g-front">
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--7"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--8"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__line"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:3.2s">
+      <div class="flower__g-fr">
+        <div class="leaf"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--1"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--2"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--3"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--4"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--5"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--6"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--7"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--8"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--0">
+      <div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:2.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:3.4s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+    <div class="long-g long-g--1">
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:3.8s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:4s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--3"></div></div>
+    </div>
+    <div class="long-g long-g--2">
+      <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:4.4s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+    <div class="long-g long-g--3">
+      <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+    <div class="long-g long-g--4">
+      <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+    <div class="long-g long-g--5">
+      <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+    <div class="long-g long-g--6">
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:4.4s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:4.8s"><div class="leaf leaf--3"></div></div>
+    </div>
+    <div class="long-g long-g--7">
+      <div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:3.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:3.5s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+  </div>
+</div>
+
+<audio id="bgAudio" src="https://kyy-coding.github.io/ProjectHTMl/Music/Music2.mp3" loop preload="auto"></audio>
+
+<script>
+  const PINK_BG = "linear-gradient(135deg, #ffffff 0%, #ffe3f1 45%, #ffb3d1 100%)";
+
+  const CONFIG = {
+    pages: [
+      {
+        background: PINK_BG,
+        sticker: "https://kyy-coding.github.io/ProjectHTMl/Sticker/Cute/Sticker1.gif",
+        title: "HALO RESA",
+        text: "Hari ini tanggal 14 Juni 2026 yak. Sebelum lanjut, tolong tekan tombol lanjutnya pelan-pelan. Santai aja, gak usah buru-buru. Terus, catatan aku gak bermaksud apa-apa dari html, cuma merayakan ulang tahun teman lewat html. Yuk diklik tombol lanjutnya.",
+        type: "welcome"
+      },
+      {
+        background: PINK_BG,
+        title: "🎮 Memori Game 🎮",
+        text: "Cocokkan semua kartu untuk lanjut!",
+        type: "memory"
+      },
+      {
+        background: PINK_BG,
+        sticker: "https://kyy-coding.github.io/ProjectHTMl/Sticker/Cute/Sticker2.gif",
+        title: "Siswi dengan ambisi tinggi",
+        text: "Kalo diliat-liat kamu ini orangnya berusaha maksimal yak. Buat masuk SMA impian mu. Walaupun yaa, mohon maaf gak keterima it's okey karena, sekolah di kota ini banyak yang kualitasnya bagus kok. Yang terpenting 1, sebagai siswi kamu wajib menuntut ilmu because, knowledge is important.",
+        type: "quote"
+      },
+      {
+        background: PINK_BG,
+        sticker: "https://kyy-coding.github.io/ProjectHTMl/Sticker/Cute/Sticker4.gif",
+        title: "Editor berkelas",
+        text: "Pasti ingat dengan Festaba kan?. Editor desain yang berhasil membuat IX-A mendapat nominasi desain grafis terbaik 2. I appreciate that.",
+        type: "quote"
+      },
+      {
+        background: PINK_BG,
+        sticker: "https://kyy-coding.github.io/ProjectHTMl/Sticker/Cute/Sticker5.gif",
+        text: "Walaupun hasilnya mungkin belum terlalu maksimal, tentunya kamu udah ngelakuin yang terbaik untuk kelas IX-A. Bakat desainer mu tentunya berguna buat masa depan yang akan datang.",
+        type: "quote"
+      },
+      {
+        background: PINK_BG,
+        sticker: "https://kyy-coding.github.io/ProjectHTMl/Sticker/Cute/Sticker6.gif",
+        text: "Yahh, udah hampir sampe di halaman terakhir yaa. Kalo gitu, sebelumnya aku minta maaf kalo ada salah selama di semester 1-2 kelas 9. Daripada kelamaan, yuk klik tombol lanjutnya buat ngeliat sesuatu",
+        type: "quote"
+      },
+      {
+        background: PINK_BG,
+        type: "flower"
+      }
+    ]
+  };
+
+  const kartuData = [
+    { id: 1, icon: '🎉' }, { id: 2, icon: '🥳' }, { id: 3, icon: '🌺' }, { id: 4, icon: '💝' },
+    { id: 5, icon: '🎁' }, { id: 6, icon: '💘' }, { id: 1, icon: '🎉' }, { id: 2, icon: '🥳' },
+    { id: 3, icon: '🌺' }, { id: 4, icon: '💝' }, { id: 5, icon: '🎁' }, { id: 6, icon: '💘' }
+  ];
+
+  const audioEl = document.getElementById("bgAudio");
+  const nextBtn = document.getElementById("nextBtn");
+  const titleEl = document.getElementById("title");
+  const textEl = document.getElementById("text");
+  const bgOverlay = document.getElementById("bgOverlay");
+  const storyContainer = document.getElementById("story-container");
+  const hal1 = document.getElementById("hal1");
+  const memoryContainer = document.getElementById("memory-container");
+  const papanGame = document.getElementById("papanGame");
+  const stickerImg = document.getElementById("sticker");
+  const flowerScene = document.getElementById("flower-scene");
+
+  let currentPage = -1;
+  let gameActive = false;
+  let kartuDibuka = [];
+  let pasanganCocok = 0;
+  let currentCards = [];
+
+  // ==== AUDIO AMAN: tidak pernah memblokir alur ====
+  function playAudioSafely() {
+    try {
+      if (!audioEl) return;
+      const p = audioEl.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {});
+      }
+    } catch (e) {
+      console.warn("Audio tidak bisa diputar (diabaikan):", e);
+    }
+  }
+
+  function animatePageTransition() {
+    storyContainer.classList.add("page-transition");
+    setTimeout(() => storyContainer.classList.remove("page-transition"), 500);
+  }
+
+  function showFlowers() {
+    if (!flowerScene) return;
+    storyContainer.classList.add("sembunyi");
+    flowerScene.classList.remove("sembunyi");
+
+    const animated = flowerScene.querySelectorAll(`
+      .flower__line, .grow-ans, .long-g,
+      .flower__leafs, .flower__grass,
+      .flower__g-long, .flower__g-right,
+      .flower__g-front, .flower__g-fr
+    `);
+
+    animated.forEach(el => {
+      const originalAnimation = getComputedStyle(el).animation;
+      el.style.animation = "none";
+      void el.offsetWidth;
+      el.style.animation = originalAnimation;
+    });
+  }
+
+  function pindahHal(index) {
+    if (index >= CONFIG.pages.length) return;
+    currentPage = index;
+    const page = CONFIG.pages[currentPage];
+
+    if (page.background) bgOverlay.style.background = page.background;
+
+    if (page.type === "flower") {
+      nextBtn.style.display = "none";
+      showFlowers();
+      return;
+    }
+
+    flowerScene.classList.add("sembunyi");
+    storyContainer.classList.remove("sembunyi");
+
+    titleEl.textContent = page.title || "";
+    textEl.textContent = page.text || "";
+    memoryContainer.classList.add("sembunyi");
+
+    if (stickerImg) {
+      if (page.sticker && page.type !== "memory") {
+        stickerImg.src = page.sticker;
+        stickerImg.style.display = "block";
+      } else {
+        stickerImg.style.display = "none";
+        stickerImg.src = "";
+      }
+    }
+
+    if (page.type === "memory") {
+      memoryContainer.classList.remove("sembunyi");
+      nextBtn.style.display = "none";
+      mulaiGameMemory();
+    } else {
+      nextBtn.style.display = "inline-block";
+    }
+
+    animatePageTransition();
+  }
+
+  function acakKartu(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function mulaiGameMemory() {
+    gameActive = true;
+    kartuDibuka = [];
+    pasanganCocok = 0;
+    currentCards = acakKartu([...kartuData]);
+    papanGame.innerHTML = "";
+
+    currentCards.forEach((card, idx) => {
+      const kartuDiv = document.createElement("div");
+      kartuDiv.className = "kartu";
+      kartuDiv.dataset.id = card.id;
+      kartuDiv.innerHTML = `<div class="dalemKartu"><div class="depanKartu"></div><div class="belakangKartu">${card.icon}</div></div>`;
+      kartuDiv.addEventListener("click", () => balikKartu(kartuDiv, card, idx));
+      papanGame.appendChild(kartuDiv);
+    });
+
+    document.getElementById("statusGame").innerText = "";
+  }
+
+  function balikKartu(elemen, card, idx) {
+    if (!gameActive || elemen.classList.contains("balik") || kartuDibuka.length >= 2) return;
+
+    elemen.classList.add("balik");
+    kartuDibuka.push({ elemen, card, idx });
+
+    if (kartuDibuka.length === 2) {
+      const [k1, k2] = kartuDibuka;
+      if (k1.card.id === k2.card.id) {
+        pasanganCocok++;
+        kartuDibuka = [];
+        if (pasanganCocok === 6) {
+          gameActive = false;
+          document.getElementById("statusGame").innerText = "Wuih, jago nih";
+          setTimeout(() => pindahHal(currentPage + 1), 800);
+        }
+      } else {
+        setTimeout(() => {
+          k1.elemen.classList.remove("balik");
+          k2.elemen.classList.remove("balik");
+          kartuDibuka = [];
+        }, 700);
+      }
+    }
+  }
+
+  nextBtn.addEventListener("click", () => {
+    if (
+      currentPage >= 0 &&
+      CONFIG.pages[currentPage].type !== "memory" &&
+      CONFIG.pages[currentPage].type !== "flower"
+    ) {
+      pindahHal(currentPage + 1);
+    }
+  });
+
+  // ==== HANDLER BUKA AMPLOP (DIPERBAIKI) ====
+  document.getElementById("btnBuka").addEventListener("click", () => {
+    // 1) Audio dicoba diputar, tapi TIDAK memblokir apa pun
+    playAudioSafely();
+
+    // 2) Buka amplop
+    const envelope = document.getElementById("envelope");
+    if (!envelope) return;
+
+    envelope.classList.remove("close");
+    envelope.classList.add("open");
+
+    const resetDiv = document.querySelector(".reset");
+    if (resetDiv) resetDiv.style.transform = "scale(0)";
+
+    // 3) Setelah animasi, ganti ke halaman cerita
+    setTimeout(() => {
+      envelope.style.transform = "scale(0)";
+      envelope.style.opacity = "0";
+
+      setTimeout(() => {
+        hal1.style.display = "none";
+        storyContainer.classList.remove("sembunyi");
+        pindahHal(0);
+      }, 500);
+    }, 1000);
+  });
+
+  storyContainer.classList.add("sembunyi");
+  memoryContainer.classList.add("sembunyi");
+  flowerScene.classList.add("sembunyi");
+  nextBtn.style.display = "none";
+  if (stickerImg) stickerImg.style.display = "none";
+</script>
+</body>
+</html>
